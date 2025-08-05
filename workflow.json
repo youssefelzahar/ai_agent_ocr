@@ -1,0 +1,408 @@
+{
+  "name": "My workflow 3",
+  "nodes": [
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "value": "={{ $json.id}}",
+          "mode": "id"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        -448,
+        16
+      ],
+      "id": "",
+      "name": "Download file",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "Uhl3Q7QFfLxW2krn",
+          "name": "Google Drive account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.mistralAi",
+      "typeVersion": 1,
+      "position": [
+        -224,
+        16
+      ],
+      "id": "",
+      "name": "Extract text",
+      "credentials": {
+        "mistralCloudApi": {
+          "id": "dJYieWgPVzFkTsGC",
+          "name": "Mistral Cloud account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "document",
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-2.5-flash",
+          "mode": "list",
+          "cachedResultName": "models/gemini-2.5-flash"
+        },
+        "text": "=Extract the following structured information from the OCR-extracted invoice text below. The invoice may contain vendor info, bill-to info, a table of purchased items, totals, and payment method.\n\nReturn the output as a JSON object with the following fields:\n- vendor_name\n- vendor_address\n- vendor_phone\n- vendor_email\n- invoice_number\n- invoice_date\n- bill_to_name\n- bill_to_address\n- bill_to_phone\n- items: a list of items, each with:\n  - name\n  - quantity\n  - unit_price\n  - total\n- subtotal\n- tax\n- shipping\n- total\n- payment_method\n\nText:\n\"\"\"\nblock).\\n\\nText:\\n{{$json.extractedText}}\n\"\"\"\n\n",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1,
+      "position": [
+        0,
+        16
+      ],
+      "id": "a8cb078c-989a-4e3a-808b-310393805f5d",
+      "name": "Analyze document",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "pCS7eNVgXoa4Yk3H",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1esb2CfZ9mGHC8LeotYa3HCAQgqF4XihgvZ-hkwCml20",
+          "mode": "list",
+          "cachedResultName": "auto_sheet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1esb2CfZ9mGHC8LeotYa3HCAQgqF4XihgvZ-hkwCml20/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1esb2CfZ9mGHC8LeotYa3HCAQgqF4XihgvZ-hkwCml20/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {
+            "content": "={{ $json. }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "content",
+              "displayName": "content",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "finishReason",
+              "displayName": "finishReason",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "index",
+              "displayName": "index",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "avgLogprobs",
+              "displayName": "avgLogprobs",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Invoice Number",
+              "displayName": "Invoice Number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Invoice Date",
+              "displayName": "Invoice Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Due Date",
+              "displayName": "Due Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Vendor Name",
+              "displayName": "Vendor Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Vendor Email",
+              "displayName": "Vendor Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Vendor Phone",
+              "displayName": "Vendor Phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Customer Name",
+              "displayName": "Customer Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Customer Email",
+              "displayName": "Customer Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Item Description",
+              "displayName": "Item Description",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Item Quantity",
+              "displayName": "Item Quantity",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Item Rate",
+              "displayName": "Item Rate",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Item Amount",
+              "displayName": "Item Amount",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Total Amount",
+              "displayName": "Total Amount",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        496,
+        16
+      ],
+      "id": "7aa56482-3904-4200-81f8-e49ede889f75",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "C8DMjC2vEGlgoaE2",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// استخدم workflowData لتخزين رقم آخر فاتورة\nconst workflowData = $getWorkflowStaticData('global');\n\nconst items = $input.all();\nconst results = [];\n\nlet lastInvoiceNumber = workflowData.lastInvoiceNumber || null;\n\nconst seen = new Set();\n\nfor (const item of items) {\n  const text = item.json.content?.parts?.[0]?.text;\n  if (!text) continue;\n\n  const cleanText = text.replace(/```json\\s*/g, '').replace(/```/g, '').trim();\n\n  let parsed;\n  try {\n    parsed = JSON.parse(cleanText);\n  } catch (err) {\n    continue;\n  }\n\n  const {\n    vendor_name,\n    invoice_number,\n    invoice_date,\n    total,\n    items: invoiceItems = [],\n  } = parsed;\n\n  // تجاهل الفواتير المكررة بناءً على رقم الفاتورة\n  if (invoice_number === lastInvoiceNumber) {\n    continue;\n  }\n\n  // حدّث رقم آخر فاتورة\n  workflowData.lastInvoiceNumber = invoice_number;\n\n  for (const product of invoiceItems) {\n    let qty = product.quantity;\n    if (typeof qty === 'string') {\n      qty = parseFloat(qty);\n    }\n\n    results.push({\n      json: {\n        vendor_name,\n        invoice_number,\n        invoice_date,\n        invoice_total: total,\n        item_name: product.name,\n        item_quantity: qty,\n        item_unit_price: product.unit_price,\n        item_total: product.total,\n      },\n    });\n  }\n}\n\nreturn results;\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        256,
+        16
+      ],
+      "id": "7a0f38b3-3d1c-40d1-a6ef-0a898e93921a",
+      "name": "Code"
+    },
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "triggerOn": "specificFolder",
+        "folderToWatch": {
+          "__rl": true,
+          "value": "1HHd-Fdx8RYj--lK-LVDBLfpWfqLE9_Sy",
+          "mode": "list",
+          "cachedResultName": "ageint",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/1HHd-Fdx8RYj--lK-LVDBLfpWfqLE9_Sy"
+        },
+        "event": "fileCreated",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDriveTrigger",
+      "typeVersion": 1,
+      "position": [
+        -656,
+        16
+      ],
+      "id": "21457fd7-2965-487c-bc4f-37a9a27b6806",
+      "name": "Google Drive Trigger",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "Uhl3Q7QFfLxW2krn",
+          "name": "Google Drive account 2"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Download file": {
+      "main": [
+        [
+          {
+            "node": "Extract text",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract text": {
+      "main": [
+        [
+          {
+            "node": "Analyze document",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Analyze document": {
+      "main": [
+        [
+          {
+            "node": "Code",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Drive Trigger": {
+      "main": [
+        [
+          {
+            "node": "Download file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "4b921690-713d-45f4-bb7d-ee90be72cb1b",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "2d12894a20ecb2fbacad1457164590da47deeb9ebb68ca9a846bc00470928f71"
+  },
+  "id": "D4mdRtFybjoqSBUx",
+  "tags": []
+}
