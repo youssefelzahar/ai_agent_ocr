@@ -1,4 +1,4 @@
-# 🤖 AI Invoice Reader Agent (Internship Project at Fixed Solutions)
+# 🤖 Automated invoice extraction from drive(Internship Project at Fixed Solutions)
 
 This project is an **AI-powered automation agent** developed during my internship at **Fixed Solutions**. It extracts structured data from **invoice PDFs** uploaded by drivers, using a combination of OCR, AI parsing, and Google integrations — all orchestrated through **n8n**.
 
