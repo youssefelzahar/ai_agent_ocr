@@ -77,7 +77,7 @@ This project is an **AI-powered automation agent** developed during my internshi
 ## 🧑‍💻 Developed By
 
 **Youssef Elzahar**  
-Intern – AI & Automation  
+Intern – AI & Data Scientist  
 [GitHub](https://github.com/youssefelzahar) | [LinkedIn](https://www.linkedin.com/in/youssef-elzahar/)
  
 
